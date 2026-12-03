@@ -5,10 +5,7 @@
 # conventions: every entry carries its review note above it and is deleted
 # when the base image ships the fix.
 #
-# CVE-2026-85091 - zlib1g (debian:trixie-slim 13.7): heap buffer overflow in
-# gz_vacate(), arbitrary code execution. Reviewed 2026-11-20: the release
-# binary is statically linked Go with no zlib linkage and the explorer never
-# decompresses attacker-controlled data; zlib1g is present only in the base
-# distro stack. Fixed upstream as 1:1.3.dfsg+really1.3.1-1+deb13u1; remove
-# this entry once trixie-slim carries it.
-CVE-2026-85091
+# No exceptions currently. CVE-2026-85091 (zlib1g) was removed on 2026-12-03:
+# debian:trixie-slim 13.8 ships 1:1.3.dfsg+really1.3.1-1+deb13u1, so the entry
+# was stale. CVE-2026-124851 (libzstd1) is fixed in the image by the explicit
+# package upgrade in the Dockerfile rather than ignored.

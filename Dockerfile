@@ -30,6 +30,14 @@ FROM debian:trixie-slim AS runtime
 
 ARG REVISION="unknown"
 
+# debian:trixie-slim already carries the zlib1g fix but still ships the
+# pre-fix libzstd1 (CVE-2026-124851, fixed in 1.5.7+dfsg-1+deb13u1 from
+# trixie-security). Install the current package so the release CVE gate stays
+# green without a reviewed exception. Drop this once the base tag catches up.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libzstd1 \
+    && rm -rf /var/lib/apt/lists/*
+
 LABEL org.opencontainers.image.title="log-explorer" \
       org.opencontainers.image.description="Read-only web UI for OTel logs stored in SQLite" \
       org.opencontainers.image.revision="${REVISION}" \
