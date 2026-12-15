@@ -7,5 +7,5 @@
 #
 # No exceptions currently. CVE-2026-85091 (zlib1g) was removed on 2026-12-03:
 # debian:trixie-slim 13.8 ships 1:1.3.dfsg+really1.3.1-1+deb13u1, so the entry
-# was stale. CVE-2026-124851 (libzstd1) is fixed in the image by the explicit
-# package upgrade in the Dockerfile rather than ignored.
+# was stale. Base-image CVEs are fixed in the image by the apt-get upgrade in
+# the Dockerfile rather than ignored.
